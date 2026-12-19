@@ -7,8 +7,7 @@ Thank you for your interest in contributing to `closest`! This document provides
 ### Prerequisites
 
 - Git
-- [Nix](https://nixos.org/download.html) with flakes enabled
-- [direnv](https://direnv.net/) (recommended)
+- [mise](https://mise.jdx.dev)
 
 ### Setting Up the Development Environment
 
@@ -19,21 +18,13 @@ Thank you for your interest in contributing to `closest`! This document provides
    cd closest
    ```
 
-2. **Enter the development environment**
-
-   If you have direnv installed and hooked into your shell:
+2. **Install the tools**
 
    ```sh
-   direnv allow
+   mise install
    ```
 
-   This will automatically load the environment defined in `flake.nix` (Go, gopls, gotools, golangci-lint, goreleaser).
-
-   Without direnv, you can enter the shell manually:
-
-   ```sh
-   nix develop
-   ```
+   This installs Go, golangci-lint and goreleaser at the versions pinned in `mise.toml`. `mise.lock` records each tool's checksum, and CI and releases install from it.
 
 ## Development Workflow
 
@@ -89,14 +80,14 @@ Releases are automated using GitHub Actions and GoReleaser. Here's how to create
 
 1. **Update version references** (if any) in the codebase.
 
-2. **Create and push a new tag** with the version number:
+2. **Create and push a new tag** with the version number on a commit of `main` whose CI passed:
 
    ```sh
    git tag v1.0.0
    git push origin v1.0.0
    ```
 
-   This will automatically trigger the release workflow defined in `.github/workflows/release.yaml`.
+   This triggers the release workflow defined in `.github/workflows/release.yaml`. It checks the tag is `vMAJOR.MINOR.PATCH` on `main` with a green `CI Result`, builds a draft release with GoReleaser, checks that the built binary reports the tag's version, attests the archives and publishes the release. A tag with a suffix such as `v1.0.0-rc.1` is published as a pre-release.
 
 3. **Verify the release** on the [GitHub Releases page](https://github.com/corrupt952/closest/releases).
 

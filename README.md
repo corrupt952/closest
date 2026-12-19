@@ -19,9 +19,23 @@ Many tools only look for configuration files in the current directory or in the 
 
 ## Installation
 
+### mise
+
+```sh
+mise use -g github:corrupt952/closest
+```
+
+mise checks the download against the digest GitHub reports for the release asset and verifies its GitHub artifact attestation.
+
 ### Download binary
 
-Download the latest binary from [GitHub Releases](https://github.com/corrupt952/closest/releases).
+Download the latest binary from [GitHub Releases](https://github.com/corrupt952/closest/releases). Archives from v2.0.0 onward carry a build provenance attestation; verify one with the GitHub CLI before installing it:
+
+```sh
+gh attestation verify --repo corrupt952/closest closest_2.0.3_linux_arm64.tar.gz
+```
+
+Archives are named `closest_<version>_<os>_<arch>.tar.gz`, where `<os>` is `linux` or `darwin` and `<arch>` is `amd64` or `arm64`.
 
 ```sh
 # Example for Linux (amd64)
@@ -35,18 +49,6 @@ sudo mv closest /usr/local/bin/
 ```sh
 go install github.com/corrupt952/closest/v2@latest
 ```
-
-### Nix
-
-```sh
-# Run without installing
-nix run github:corrupt952/closest -- help
-
-# Install into your profile
-nix profile install github:corrupt952/closest
-```
-
-Builds from source on the current main; `closest version` reports the commit hash it was built from.
 
 ### Install via aqua
 
